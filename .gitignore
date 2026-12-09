@@ -2,3 +2,7 @@
 __pycache__/
 ~$*
 .env
+
+# Local training runs and private working reports
+/research/runs/
+*.docx

@@ -12,7 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image", type=Path)
     args = parser.parse_args()
-    checkpoint = Path(__file__).with_name("smoke_pilot_model.pt")
+    checkpoint = Path(__file__).resolve().parents[1] / "models" / "smoke_pilot_model.pt"
     saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
     model = mobilenet_v3_small(weights=None)
     classes = saved["classes"]

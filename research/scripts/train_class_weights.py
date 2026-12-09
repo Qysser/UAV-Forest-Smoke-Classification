@@ -1,4 +1,6 @@
-﻿import csv
+"""Train Boreal classifiers and evaluate them on the held-out Karkkila site."""
+import argparse
+import csv
 import re
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -9,7 +11,13 @@ from PIL import Image
 from torch import nn
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
-DATA = Path(r"C:\Users\gameg\Desktop\smoke_dataset")
+research = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--data", type=Path, default=research.parent.parent / "smoke_dataset")
+parser.add_argument("--output", type=Path, help="New directory for this run")
+parser.add_argument("--double-weight", action="store_true", help="Run the follow-up with twice the smoke-free weight")
+args = parser.parse_args()
+DATA = args.data
 CLASSES = ["no_smoke", "smoke"]
 SITES = ("evo", "heinola", "karkkila", "ruokolahti")
 EXCLUDE = {
@@ -54,7 +62,7 @@ for split in ("train", "test"):
     if min(counts[split, 0], counts[split, 1]) == 0:
         raise SystemExit(f"Missing class in {split}")
 
-out = Path("experiments") / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+out = args.output or research / "runs" / datetime.now().strftime("boreal_%Y%m%d_%H%M%S_%f")
 out.mkdir(parents=True)
 with (out / "image_split.csv").open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
@@ -93,11 +101,13 @@ y_train = torch.tensor(targets["train"])
 x_test = torch.stack(features["test"])
 y_test = torch.tensor(targets["test"])
 
-print("3/4 Training the two classification layers...", flush=True)
+print("3/4 Training the output layer for each weighting...", flush=True)
 ratio = counts["train", 1] / counts["train", 0]
 results = []
 predictions = {}
-for version, clear_weight in [("equal", 1.0), ("weighted", ratio)]:
+# Give a smoke-free example more influence when that class is rare.
+settings = [("double_weight", 2 * ratio)] if args.double_weight else [("equal", 1.0), ("weighted", ratio)]
+for version, clear_weight in settings:
     torch.manual_seed(42)
     head = nn.Linear(width, 2)
     optimizer = torch.optim.Adam(head.parameters(), lr=0.01)
@@ -139,9 +149,8 @@ for name, weight, fa, clear, far, miss, smoke, mr in results:
 
 with (out / "predictions.csv").open("w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
-    writer.writerow(["image", "reference", "equal", "weighted"])
+    writer.writerow(["image", "reference", *predictions])
     for i, name in enumerate(test_names):
-        writer.writerow([name, CLASSES[y_test[i].item()],
-                         CLASSES[predictions["equal"][i]],
-                         CLASSES[predictions["weighted"][i]]])
+        labels = [CLASSES[values[i]] for values in predictions.values()]
+        writer.writerow([name, CLASSES[y_test[i].item()], *labels])
 print("Saved to:", out.resolve())

@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+"""Choose a photo and try the classifier used in the class-weight study."""
+from pathlib import Path
 from tkinter import Tk, filedialog
 
 import torch
@@ -6,8 +7,8 @@ from PIL import Image
 from torch import nn
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
-folder = Path(__file__).resolve().parent
-checkpoint = folder / "experiments" / "20261128_214150_342856" / "smoke_weighted.pt"
+research = Path(__file__).resolve().parents[1]
+checkpoint = research / "models" / "smoke_weighted.pt"
 saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
 
 classes = saved["classes"]

@@ -1,7 +1,6 @@
+"""Fine-tune the weighted Boreal model on the combined Pyro-SDIS and D-Fire training sets."""
 import csv
 import io
-import json
-import re
 from datetime import datetime
 from pathlib import Path
 
@@ -12,12 +11,12 @@ from torch import nn
 from torch.utils.data import DataLoader, Dataset
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
-root = Path(__file__).resolve().parent
-data = root.parent / "dfire_test"
+research = Path(__file__).resolve().parents[1]
+data = research.parent.parent / "dfire_test"
 pyro = data / "Pyro-SDIS"
-base = root / "experiments" / "20261128_214150_342856" / "smoke_weighted.pt"
-old_csv = root / "experiments" / "dfire_20261128_235424_784964" / "predictions.csv"
-run = root / "experiments" / ("joint_finetune_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
+base = research / "models" / "smoke_weighted.pt"
+old_csv = research / "evidence" / "dfire" / "predictions.csv"
+run = research / "runs" / ("joint_finetune_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
 run.mkdir(parents=True)
 print("Experiment folder:", run, flush=True)
 
@@ -32,7 +31,7 @@ prepare = MobileNet_V3_Small_Weights[saved["preprocessing"]].transforms()
 with old_csv.open(encoding="utf-8-sig", newline="") as f:
     old = list(csv.DictReader(f))
 assert len(old) == 4306 and len({r["image"] for r in old}) == 4306
-assert all(r["status"] == "ok" and r["reference"] in classes for r in old)
+assert all(r["reference"] in classes and r["weighted"] in classes for r in old)
 external = [(data / r["image"], classes.index(r["reference"])) for r in old]
 missing = next((p for p, _ in external if not p.is_file()), None)
 if missing:
@@ -223,7 +222,7 @@ best = baseline_score
 best_epoch = 0
 new_path = run / "smoke_joint_finetuned.pt"
 
-# Derive training weights from Pyro's training split alone.
+# Weight the classes using the combined training split after duplicate removal.
 counts = torch.bincount(torch.tensor([y for _, y in train]), minlength=2).float()
 if counts.min() == 0:
     raise ValueError("A training class is missing")
@@ -269,4 +268,4 @@ else:
         writer = csv.writer(f)
         writer.writerow(["image", "reference", "original_prediction", "new_prediction"])
         for row, p in zip(old, preds):
-            writer.writerow([row["image"], row["reference"], row["prediction"], classes[p]])
+            writer.writerow([row["image"], row["reference"], row["weighted"], classes[p]])

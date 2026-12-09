@@ -1,9 +1,21 @@
-# UAV forest smoke classification
+# Forest smoke classification in UAV images
 
-MobileNetV3-Small pilot for classifying UAV photographs on a ground-station laptop. The included checkpoint was trained on ten smoke and ten smoke-free images. Two additional images were correctly classified in the pilot. The held-out site experiment and the comparison of class weights are pending.
+Abdul Mohaimen Raad · Politehnica University of Timișoara · Smart Vehicle Systems: AI Foundations · Embedded
 
-From the project directory, run the predictor using the Python environment containing PyTorch, torchvision and Pillow:
+## 1. Research question
 
-    python predict.py "path/to/photo.jpg"
+**Does giving smoke-free images more weight during training reduce false alarms at a new forest site?**
 
-The output is smoke or no_smoke. The report directory contains the available working draft. The CSV files document the label inventory and the five images flagged for review. Dataset: https://doi.org/10.23729/fd-72c6cf74-b8eb-3687-860d-bf93a1ab94c9
+- **Pilot.** I trained MobileNetV3-Small on 20 labelled photos. It correctly classified two additional photos, one with smoke and one without.
+- **Class weights.** I trained on 3,817 photos and tested on 1,132 from Karkkila. Raising the smoke-free weight from 1 to 16.43 cut false alarms **from 28 to 15**. Missed smoke cases rose **from 1 to 2**. Doubling the weight again gave 26 false alarms and 3 misses.
+- **Training source.** On the same 4,306 D-Fire test photos, accuracy went from **54.48%** (Boreal) to **85.11%** (further training on Pyro-SDIS and D-Fire). False alarms fell from 1,759 to 152, while misses rose from 201 to 489.
+
+[All model comparisons and the CSV evidence](research/README.md)
+
+## 2. Desktop application
+
+- Choose a photo and click **Analyse image**. The app displays **Smoke detected** or **No smoke detected** locally on the laptop.
+- The app uses the joint model after further training on **36 photos**. Both versions correctly classified **21 of 24** local test photos.
+- Start it with `python smoke_app.py`. Ground-station integration is the next step.
+
+[Application and setup](app/README.md)

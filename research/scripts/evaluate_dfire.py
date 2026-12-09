@@ -1,4 +1,6 @@
-﻿import csv
+"""Evaluate one saved classifier on the D-Fire test images."""
+import argparse
+import csv
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
@@ -9,9 +11,14 @@ from PIL import Image
 from torch import nn
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
-project = Path(__file__).resolve().parent
-data = project.parent / "dfire_test"
-checkpoint = project / "experiments" / "20261128_214150_342856" / "smoke_weighted.pt"
+research = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--data", type=Path, default=research.parent.parent / "dfire_test")
+parser.add_argument("--checkpoint", type=Path, default=research / "models" / "smoke_weighted.pt")
+parser.add_argument("--output", type=Path, help="New directory for the per-image predictions")
+args = parser.parse_args()
+data = args.data
+checkpoint = args.checkpoint
 
 if not data.is_dir():
     raise SystemExit(f"Dataset folder not found: {data}")
@@ -76,7 +83,7 @@ with torch.inference_mode():
     for i, (photo, label) in enumerate(pairs, 1):
         if not label.is_file():
             skipped["missing_label"] += 1
-            rows.append((str(photo.relative_to(data)), "", "", "missing_label"))
+            rows.append((photo.relative_to(data).as_posix(), "", "", "missing_label"))
         else:
             try:
                 lines = label.read_text(encoding="utf-8-sig").splitlines()
@@ -88,15 +95,15 @@ with torch.inference_mode():
                     image = prepare(im.convert("RGB")).unsqueeze(0)
             except (ValueError, OSError) as exc:
                 skipped["invalid_file"] += 1
-                rows.append((str(photo.relative_to(data)), "", "", str(exc)))
+                rows.append((photo.relative_to(data).as_posix(), "", "", str(exc)))
             else:
                 prediction = classes[model(image).argmax(1).item()]
                 counts[truth, prediction] += 1
-                rows.append((str(photo.relative_to(data)), truth, prediction, "ok"))
+                rows.append((photo.relative_to(data).as_posix(), truth, prediction, "ok"))
         if i % 200 == 0:
             print(f"Checked {i}/{len(pairs)}", flush=True)
 
-out = project / "experiments" / ("dfire_" + datetime.now().strftime("%Y%m%d_%H%M%S_%f"))
+out = args.output or research / "runs" / datetime.now().strftime("dfire_%Y%m%d_%H%M%S_%f")
 out.mkdir(parents=True)
 with (out / "predictions.csv").open("w", newline="", encoding="utf-8-sig") as f:
     writer = csv.writer(f)
