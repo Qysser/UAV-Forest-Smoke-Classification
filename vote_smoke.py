@@ -3,6 +3,7 @@ import argparse
 import csv
 from collections import Counter
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 MODELS = ("same_1_1", "smoke_x2", "no_smoke_x2", "smoke_x4")
 LABELS = ("smoke", "no_smoke")
@@ -38,13 +39,61 @@ def replay(path):
     print(f"Photos: {len(seen)} | Correct automatic decisions: {correct} | Human review: {reviews}")
 
 
+    decided = len(seen) - reviews
+    if decided:
+        print(f"Accuracy on automatic decisions: {correct}/{decided} ({correct/decided:.2%})")
+    print(f"False alarms: {counts['no_smoke', 'smoke']} | Missed smoke: {counts['smoke', 'no_smoke']}")
+
+
+def evaluate_folder(folder, models):
+    from app.smoke_app import load_model, predict_image
+
+    if (folder / "test").is_dir():
+        folder = folder / "test"
+    photos = []
+    for label in LABELS:
+        group = folder / label
+        if not group.is_dir():
+            raise SystemExit(f"Missing labelled folder: {group}")
+        photos.extend((path, label) for path in sorted(group.rglob("*"))
+                      if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"})
+    if not photos:
+        raise SystemExit(f"No test photos found in {folder}")
+    for name in MODELS:
+        load_model(models / f"{name}.pt")
+    with NamedTemporaryFile(mode="w", encoding="utf-8-sig", newline="", prefix="vote_results_",
+                            suffix=".csv", dir=Path.cwd(), delete=False) as report:
+        writer = csv.DictWriter(report, fieldnames=["image", "reference", *MODELS, "decision", "error"])
+        writer.writeheader()
+        for index, (photo, label) in enumerate(photos, 1):
+            votes = {}
+            error = ""
+            try:
+                for name in MODELS:
+                    votes[name] = predict_image(photo, models / f"{name}.pt")
+            except Exception as exc:
+                error = str(exc)
+            writer.writerow(dict(image=photo.relative_to(folder).as_posix(), reference=label,
+                                 **votes, decision=decision(votes), error=error))
+            if index % 20 == 0 or index == len(photos):
+                print(f"Processed {index}/{len(photos)}", flush=True)
+    replay(Path(report.name))
+    print("Per-image results:", report.name)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--predictions", type=Path, help="Replay a saved predictions.csv")
     group.add_argument("--models", type=Path, help="Folder containing the four .pt files")
     parser.add_argument("--image", type=Path, help="Image to classify")
+    parser.add_argument("--test-folder", type=Path, help="Evaluate all photos in smoke/ and no_smoke/")
     args = parser.parse_args()
+    if args.test_folder:
+        if not args.models or args.image or args.predictions:
+            parser.error("--test-folder requires --models and runs independently of single-image and replay modes")
+        evaluate_folder(args.test_folder, args.models)
+        return
     if args.predictions:
         if args.image:
             parser.error("--image is for live prediction")
