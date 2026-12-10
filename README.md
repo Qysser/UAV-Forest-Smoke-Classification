@@ -2,9 +2,10 @@
 
 Abdul Mohaimen Raad · Politehnica University of Timișoara · Smart Vehicle Systems: AI Foundations · Embedded
 
-## 1. Research question
+## 1. Research questions
 
-**Does giving smoke-free images more weight during training reduce false alarms at a new forest site?**
+1. How do false alarms and missed smoke change after training on images from a different source? The historical experiments below document the observed change.
+2. With the new personal dataset, what happens when four copies of the current desktop model learn from the same photos with different class weights? [Run the four-model experiment](research/personal_photos/README.md).
 
 - **Pilot.** I trained MobileNetV3-Small on 20 labelled photos. It correctly classified two additional photos, one with smoke and one without.
 - **Class weights.** I trained on 3,817 photos and tested on 1,132 from Karkkila. Raising the smoke-free weight from 1 to 16.43 cut false alarms **from 28 to 15**. Missed smoke cases rose **from 1 to 2**. Doubling the weight again gave 26 false alarms and 3 misses.
@@ -19,3 +20,5 @@ Abdul Mohaimen Raad · Politehnica University of Timișoara · Smart Vehicle Sys
 - Start it with `python smoke_app.py`. Ground-station integration is the next step.
 
 [Application and setup](app/README.md)
+
+[Future field studies and ground-station features](research/fieldwork-roadmap.md)
