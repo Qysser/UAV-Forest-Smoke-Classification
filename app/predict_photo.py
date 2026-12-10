@@ -1,3 +1,4 @@
+# Project author: Abdul Mohaimen Raad
 """Choose one photo and print its prediction using the desktop app's model."""
 from pathlib import Path
 import subprocess

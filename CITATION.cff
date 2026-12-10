@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "UAV-Based Forest Smoke Verification and Inspection Mission Management"
+type: software
+authors:
+  - given-names: Abdul Mohaimen
+    family-names: Raad
+repository-code: "https://github.com/Qysser/UAV-Forest-Smoke-Classification"

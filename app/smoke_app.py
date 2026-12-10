@@ -1,3 +1,4 @@
+# Project author: Abdul Mohaimen Raad
 """Desktop interface for classifying a single forest photograph on the CPU."""
 from functools import lru_cache
 from pathlib import Path

@@ -1,3 +1,4 @@
+# Project author: Abdul Mohaimen Raad
 """Continue four independent copies of the desktop classifier on personal photos."""
 import argparse
 from collections import Counter

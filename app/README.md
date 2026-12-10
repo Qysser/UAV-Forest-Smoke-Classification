@@ -1,17 +1,32 @@
-# Run the smoke classifier
+# Run the current desktop app
 
-1. Open the project folder on your laptop. If the Python dependencies are already installed, run `python smoke_app.py` from that folder.
-2. Click **Choose image** and select a JPG, PNG or WebP photograph.
-3. Click **Analyse image**. The window shows the photo and its predicted class. The progress bar shows when analysis finishes.
+**Abdul Mohaimen Raad** · [Project home](../README.md) · [Development history](../DEVELOPMENT.md)
+
+[Download the current version as a ZIP](https://github.com/Qysser/UAV-Forest-Smoke-Classification/archive/refs/heads/main.zip) and extract it. In VS Code, open the extracted folder containing `smoke_app.py` and the `app` folder. Open **Terminal → New Terminal**.
 
 ### First run on Windows
 
-From the project folder, using Python 3.12 with Tkinter:
+Use Python 3.12. Run these commands from the extracted project folder.
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.15.0 torchvision==0.29.2 pillow --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe smoke_app.py
+.\.venv\Scripts\python.exe .\smoke_app.py
 ```
 
-The [interface and prediction code](smoke_app.py) loads [one saved model](models/smoke_new_photos.pt) and runs it locally on the CPU. Picking a photo runs inference. Training and evaluation are explained in the [model comparisons](../research/README.md).
+For later runs, use the last command. If the project environment is already set up, you can also open the root [smoke_app.py](../smoke_app.py) in VS Code and press **Run**.
+
+### Try two photos
+
+1. Click **Choose image** and select a JPG, PNG or WebP photo.
+2. Click **Analyse image**. Watch the progress bar and read the prediction.
+3. Repeat with a photo from the other class. Keep the two examples available for the demonstration.
+
+```mermaid
+flowchart LR
+    I["Select image"] --> P["Preview"]
+    P --> A["Analyse on CPU"]
+    A --> R["Smoke or no smoke"]
+```
+
+The [app source](smoke_app.py) loads the included [checkpoint](models/smoke_new_photos.pt). Image analysis runs locally, and the demo uses a single model.

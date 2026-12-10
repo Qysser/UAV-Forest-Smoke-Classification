@@ -1,4 +1,6 @@
-# Model comparisons
+# Model comparisons and evidence
+
+**Abdul Mohaimen Raad** · [Development history](../DEVELOPMENT.md) · [Current desktop app](../app/README.md)
 
 A **false alarm** means the model reported smoke in a smoke-free photo. A **miss** means a photo contained smoke and the model reported none. Accuracy is the percentage of all test photos classified correctly.
 

@@ -1,24 +1,32 @@
-# Forest smoke classification in UAV images
+# UAV-Based Forest Smoke Verification and Inspection Mission Management
 
-Abdul Mohaimen Raad · Politehnica University of Timișoara · Smart Vehicle Systems: AI Foundations · Embedded
+**Abdul Mohaimen Raad** · Politehnica University of Timișoara · Smart Vehicle Systems: AI Foundations · Embedded
 
-## 1. Research questions
+The desktop app checks UAV photographs for visible smoke on a laptop. The project is under continuous development, with a four-model vote and human review planned for the next version.
 
-1. How do false alarms and missed smoke change after training on images from a different source? The historical experiments below document the observed change.
-2. With the new personal dataset, what happens when four copies of the current desktop model learn from the same photos with different class weights? [Run the four-model experiment](research/personal_photos/README.md).
+| Where to start | What you will find |
+|---|---|
+| **[Run the current app](app/README.md)** | Windows setup, the included model, and a short demonstration. |
+| **[Follow the development](DEVELOPMENT.md)** | How training changed from the pilot to the current model, measured results, and the next test. |
+| **[Explore the next version](https://github.com/Qysser/UAV-Forest-Smoke-Classification/tree/development/majority-vote)** | Separate development branch for four-model voting. |
+| **[See the evidence](research/README.md)** | Detailed comparisons, saved predictions, data sources and training scripts. |
 
-- **Pilot.** I trained MobileNetV3-Small on 20 labelled photos. It correctly classified two additional photos, one with smoke and one without.
-- **Class weights.** I trained on 3,817 photos and tested on 1,132 from Karkkila. Raising the smoke-free weight from 1 to 16.43 cut false alarms **from 28 to 15**. Missed smoke cases rose **from 1 to 2**. Doubling the weight again gave 26 false alarms and 3 misses.
-- **Training source.** On the same 4,306 D-Fire test photos, accuracy went from **54.48%** (Boreal) to **85.11%** (further training on Pyro-SDIS and D-Fire). False alarms fell from 1,759 to 152, while misses rose from 201 to 489.
+## Current application
 
-[All model comparisons and the CSV evidence](research/README.md)
+```mermaid
+flowchart LR
+    A["Choose a UAV photo"] --> B["Run one MobileNetV3-Small model locally"]
+    B --> C["See the smoke prediction"]
+```
 
-## 2. Desktop application
+[Download the current version as a ZIP](https://github.com/Qysser/UAV-Forest-Smoke-Classification/archive/refs/heads/main.zip), extract it, then follow the [setup guide](app/README.md). The desktop demo includes its saved model. Training datasets are only needed to repeat the experiments.
 
-- Choose a photo and click **Analyse image**. The app displays **Smoke detected** or **No smoke detected** locally on the laptop.
-- The app uses the joint model after further training on **36 photos**. Both versions correctly classified **21 of 24** local test photos.
-- Start it with `python smoke_app.py`. Ground-station integration is the next step.
+## Next version
 
-[Application and setup](app/README.md)
+Four variants will give one vote each on the same photo. Three or four matching votes decide the label. A two–two split goes to human review. See the [voting and evaluation plan](DEVELOPMENT.md#next-four-model-vote).
 
-[Future field studies and ground-station features](research/fieldwork-roadmap.md)
+The separate flight platform handles aircraft readiness, battery, flight and return. The integration roadmap describes how inspection requests, weather checks, images and reports would connect. [Integration roadmap](research/fieldwork-roadmap.md) · [Flight platform](https://github.com/Qysser/Forest-Monitor-Ground-Air)
+
+## Credit
+
+Project author **Abdul Mohaimen Raad**. [Citation metadata](CITATION.cff).

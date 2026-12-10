@@ -1,3 +1,4 @@
+# Project author: Abdul Mohaimen Raad
 """Start the desktop demo from the project root (or press Run in VS Code)."""
 from pathlib import Path
 import subprocess
