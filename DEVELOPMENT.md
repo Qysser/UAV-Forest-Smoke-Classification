@@ -27,7 +27,7 @@ The 409-photo results come from the recorded individual-model comparison. Indepe
 
 ## Next: four-model vote
 
-**Status** · Voting and its evaluation are planned on the [development branch](https://github.com/Qysser/UAV-Forest-Smoke-Classification/tree/development/majority-vote). The [current app](app/README.md) still runs the single saved checkpoint.
+**Status** · The [four-model runner](vote_smoke.py) supports live photos and saved predictions on the [development branch](https://github.com/Qysser/UAV-Forest-Smoke-Classification/tree/development/majority-vote). The [current app](app/README.md) still runs the single saved checkpoint.
 
 One image goes to all four variants. Every model has one vote. The class weights below apply during training.
 
@@ -45,6 +45,15 @@ flowchart TD
     B -->|"3 or 4 smoke-free"| D["No smoke detected"]
     B -->|"2–2 tie or unavailable vote"| E["Human review"]
 ```
+
+**First replay on 409 previously evaluated photos**
+
+| Reference | Voted smoke | Voted no smoke | Human review |
+|---|---:|---:|---:|
+| Smoke (336) | 303 | 32 | 1 |
+| No smoke (73) | 3 | 69 | 1 |
+
+The vote decided 407/409 images (99.51% coverage), with 372/407 correct automatic decisions (91.40%). The single desktop model got 373/409 correct (91.20%). Both percentages use different denominators. The two ties moved one previously missed smoke image and one previously correct clear image to review. All 407 automatic labels matched the desktop model. This replay used the saved votes. A fresh-flight evaluation remains pending.
 
 **Evaluation plan**
 

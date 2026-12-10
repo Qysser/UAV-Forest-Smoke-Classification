@@ -16,11 +16,13 @@ APP_DIR = Path(__file__).resolve().parent
 CHECKPOINT = APP_DIR / "models" / "smoke_new_photos.pt"
 
 
-@lru_cache(maxsize=1)
-def load_model():
+@lru_cache(maxsize=4)
+def load_model(checkpoint=CHECKPOINT):
     """Load the saved CPU model once and reuse it for each photo."""
-    saved = torch.load(CHECKPOINT, map_location="cpu", weights_only=True)
+    saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
     classes = saved["classes"]
+    if len(classes) != 2 or set(classes) != {"smoke", "no_smoke"}:
+        raise ValueError("Expected smoke and no_smoke checkpoint classes")
 
     # Rebuild the two-class output layer used in training.
     model = mobilenet_v3_small(weights=None)
@@ -36,9 +38,9 @@ def load_model():
     return model, prepare, classes
 
 
-def predict_image(path):
+def predict_image(path, checkpoint=CHECKPOINT):
     """Return the class with the higher score for one photograph."""
-    model, prepare, classes = load_model()
+    model, prepare, classes = load_model(checkpoint)
 
     with Image.open(path) as photo:
         image = prepare(photo.convert("RGB")).unsqueeze(0)
