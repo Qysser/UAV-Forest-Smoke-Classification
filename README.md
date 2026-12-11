@@ -173,14 +173,6 @@ Solid connections describe component roles; dashed connections indicate planned 
 The shared application and its development roadmap are maintained in the [desktop integration branch](https://github.com/Qysser/Forest-Monitor-Ground-Air/tree/integration/forest-guard-desktop/desktop). This work integrates registered sensor observations, environmental context and the evaluated visual classification component while preserving this repository's independent research and engineering history.
 
 
-## 7. Course presentation and closed environmental experiment — 11 December 2026
+## Closed environmental experiment — تجربة فاشلة
 
-The full research and engineering history above is retained. The course presentation is a separate, deliberately narrow deliverable, not a replacement for the project documentation.
-
-**Proposed course research question (pending student approval):** How does training MobileNetV3-Small with additional smoke-image datasets affect false alarms and missed smoke?
-
-- [Course presentation plan](research/course-presentation.md)
-- [Failed experiment — تجربة فاشلة — CLOSED](research/archive/2026-12-11-failed-environmental-experiment/README.md): environmental anomaly detection and next-day thermal-detection prediction, documented as negative results; neither demonstrated an improvement in smoke classification.
-- [Desktop V1.4.0](https://github.com/Qysser/Forest-Monitor-Ground-Air/commit/79cfa375b608c6184ee356e9ec4cf650f6900c31): context display and history, default D + Joint consensus, with historical E04 available separately. The architecture and status descriptions above describe the earlier research snapshot, not the current default deployment.
-
-No existing research files, diagrams or historical evidence have been removed. The environmental experiment is closed for further development within the course scope.
+[Failed experiment — CLOSED](https://github.com/Qysser/UAV-Forest-Smoke-Classification/tree/archive/failed-environmental-experiment/research/archive/2026-12-11-failed-environmental-experiment). Environmental anomaly and next-day thermal-detection experiments are archived separately; no improvement to smoke classification was demonstrated.
