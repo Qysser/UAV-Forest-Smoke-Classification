@@ -85,21 +85,46 @@ flowchart TD
 
 Selected E04: TP 3,349; TN 1,729; FP 335; FN 395. Pooled entries = 5,808; accuracy 87.43%, recall 89.45%. The collection is not independent.
 
-## Future multimodal integration
+## Future autonomous multimodal integration
 
 ```mermaid
 flowchart TD
-    I[Visual smoke score] --> R[Incident review]
+    I[Visual smoke score] --> R[Automatic environmental assessment]
     S[Timestamped ground observations] -.-> R
     G[Geospatial metadata] --> W[Weather context prototype]
     W -.-> R
     H[Historical fire observations] -.-> R
-    R --> P[Human decision support]
-    W -.-> F[Separate operational weather review]
-    F --> P
+    R --> DB[Automatic environmental database update]
+    DB --> N[Next observation cycle]
+    N -.-> S
+    R --> E{Exceptional condition?}
+    E -->|Normal| N
+    E -->|Fire response| X[Exception notification]
+    E -->|Maintenance or unresolved uncertainty| X
+    X --> P[Human intervention when required]
+    W -.-> F[Separate operational constraints assessment]
+    F --> Q[Defer unsafe or unauthorised operations]
 ```
 
-Weather and fire history can inform context and prioritisation, but must not erase positive visual evidence. No automatic flight authorisation is provided by the weather prototype. Dashed edges describe planned integration.
+Weather and fire history can inform context and prioritisation, but must not erase positive visual evidence. Routine processing and database updates are intended to be autonomous. The exception path covers fire response, faults or maintenance, and unresolved uncertainty after automated reassessment. Exception frequency must be measured, not presumed. No automatic flight authorisation is provided by the weather prototype; legally required supervision and operational safety constraints remain applicable. Dashed edges describe planned integration.
+
+## Persistent environmental knowledge loop
+
+```mermaid
+flowchart TD
+    A[Continuous ground observations and periodic survey data] --> B[Timestamp and geospatial metadata]
+    B --> C[Automatic quality and freshness checks]
+    C --> D[Visual AI and environmental context analysis]
+    D --> E[Update environmental database]
+    E --> F[Compare new and previous observations]
+    F --> G[Refresh environmental state and monitoring priorities]
+    G --> A
+    F -.-> X[Exceptional conditions]
+    X --> Y[Fire response, maintenance, unresolved uncertainty]
+    Y --> Z[Notify responsible human when intervention is required]
+```
+
+This is the target architecture, not a claim of continuous field operation already demonstrated. Automated data acquisition, analysis, context refresh and database updates are distinct from automatic changes to neural-network weights. The deployed classifier remains versioned and fixed unless a separately validated model update is adopted. Records must preserve provenance, timestamps, quality status and uncertainty. Periodic survey data are considered only within authorised and safe operating conditions.
 
 ## Course concepts
 

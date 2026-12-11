@@ -29,6 +29,6 @@ Individual A–D results are retained in the historical CSVs as component diagno
 The historical CSV files are uploaded. Soft-voting metrics above are transcribed from the user's execution log; the original probability CSVs and packaged final checkpoint are not yet uploaded. The legacy desktop app on main remains unchanged until the final checkpoint and app are supplied.
 
 ## Next phase
-Weather context acquisition, geospatial metadata, and human-supervised decision support. Weather will not suppress a visual smoke alert. No automatic flight authorisation.
+Persistent autonomous environmental monitoring through weather-context acquisition, geospatial metadata, multimodal assessment and automatic environmental database updates. Human intervention is an exceptional path for fire response, maintenance and unresolved uncertainty. Weather will not suppress a visual smoke alert. The prototype does not authorise aircraft operations, and integrated continuous monitoring remains a research objective.
 
 [Model catalogue and traceability](../../model-catalogue.md) · [Scientific diagrams](../../../docs/architecture.md) · [Scientific-name individual comparison CSV](scientific_model_comparison.csv)

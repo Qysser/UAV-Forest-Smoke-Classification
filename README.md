@@ -3,6 +3,8 @@
 **Abdul Mohaimen Raad · Politehnica University of Timișoara (UPT)**  
 Smart Vehicle Systems: AI Foundations · Embedded AI
 
+**Project vision — autonomous, persistent environmental monitoring.** Forest Guard aims to operate as an integrated ground–air monitoring system that continuously acquires environmental observations, analyses sensor and image data, refreshes location-linked weather and historical context, and automatically maintains an evolving environmental database. Routine monitoring, data processing and record updates are intended to require no manual intervention. Human involvement is reserved for exceptional situations: suspected or confirmed fire requiring response, maintenance or system faults, and unresolved uncertainty after automated reassessment. The objective is to minimise such exceptions, not to claim that their frequency has already been measured. Required operational oversight, safety constraints and applicable aviation authorisations remain in force; autonomous data processing does not itself authorise an aircraft flight.
+
 This research investigates how a lightweight image classifier can distinguish **visible smoke from smoke-free scenes** in forest monitoring. It compares training-data sources, class-loss weights, and combinations of trained classifiers. The visual classifier is designed as a verification component of a larger ground–air monitoring system, not a standalone proof that a wildfire exists.
 
 **[Research questions](#1-research-questions) · [Project map](#2-project-map) · [Results](#3-results) · [Model catalogue](research/model-catalogue.md) · [Experiments and evidence](research/README.md) · [Application](app/README.md) · [Ground station](https://github.com/Qysser/Forest-Monitor-Ground-Air)**
@@ -14,9 +16,10 @@ This research investigates how a lightweight image classifier can distinguish **
 3. Does independently adapting a classifier to different training subsets improve classification when their predictions are combined? (Ensemble learning / majority voting.)
 4. Can combining classifiers with high accuracy and classifiers with high smoke recall outperform the best individual classifier? (Complementary errors / soft voting.)
 5. How do ensemble weights and the decision threshold affect the trade-off between missed smoke and false alarms? (Weighted soft voting / threshold selection.)
-6. Can location-linked weather, ground-sensor observations and fire-history data improve operational decision support without suppressing valid visual smoke alerts? (Context-aware multimodal fusion; future research.)
+6. Can location-linked weather, ground-sensor observations and fire-history data improve autonomous environmental assessment without suppressing valid visual smoke alerts? (Context-aware multimodal fusion; future research.)
+7. Can continuous, automated environmental data acquisition and knowledge-base updates reduce routine human involvement while maintaining reliable monitoring and exception reporting? (Persistent monitoring / exception-based intervention; future research.)
 
-Questions 1–5 have exploratory experimental evidence; question 6 is an open research direction.
+Questions 1–5 have exploratory experimental evidence; questions 6–7 are open research directions.
 
 ## 2. Project map
 
@@ -32,10 +35,16 @@ flowchart TD
     TR --> EV
     EN --> EV
     EV --> OUT[Selected visual model]
-    G --> INT[Future integrated decision support]
+    G --> INT[Future autonomous environmental assessment]
     ENV --> INT
     OUT --> INT
-    INT --> H[Human review]
+    INT --> DB[Automatic environmental database update]
+    DB --> LOOP[Continuous monitoring cycle]
+    LOOP --> G
+    INT -.-> EX{Exceptional condition?}
+    EX -->|Fire response| H[Human intervention if required]
+    EX -->|Maintenance or unresolved uncertainty| H
+    EX -->|No| LOOP
     style OUT fill:#dbeafe,stroke:#2563eb,color:#172554
     style INT stroke-dasharray:5 5
 ```
@@ -130,12 +139,16 @@ flowchart LR
     U[UAV images] --> V[Visual AI research]
     W[Weather API] --> C[Environmental context]
     H[Historical fire data - planned] -.-> C
-    GS -.-> R[Future reviewed incident assessment]
+    GS -.-> R[Autonomous environmental assessment]
     V -.-> R
     C -.-> R
+    R --> DB[Continuously updated environmental database]
+    DB --> L[Next monitoring cycle]
+    L -.-> GS
+    R -.-> X[Exception notification: fire, fault, unresolved uncertainty]
 ```
 
-Solid connections describe component roles; dashed connections indicate planned integration, not validated end-to-end operation. Ground-sensor alerts are not proof of fire. Flight decisions remain subject to human review and operational checks.
+Solid connections describe component roles; dashed connections indicate planned integration, not validated end-to-end operation. Ground-sensor alerts are not proof of fire. Routine information collection, assessment and database updates are designed to be automatic. Human involvement is an exception path for fire response, maintenance and unresolved uncertainty. Actual aircraft operations remain subject to applicable authorisation, operating limits and required supervision. Continuous database updates do not automatically retrain the classifier.
 
 - **[Forest Monitor — Ground–Air](https://github.com/Qysser/Forest-Monitor-Ground-Air):** ground-station development and field-trial records.
 - **[UAV Forest Smoke Classification](https://github.com/Qysser/UAV-Forest-Smoke-Classification):** image classification, model research, and evaluation evidence.
@@ -150,5 +163,6 @@ Solid connections describe component roles; dashed connections indicate planned 
 | Selected packaged ensemble and updated GUI | Local candidate; public files pending |
 | Weather acquisition | Prototype code published; live integration not established here |
 | Multimodal fusion and independent field validation | Planned |
+| Persistent autonomous monitoring and automatic environmental database updates | Research objective; not yet validated end to end |
 
 [Training scripts](research/scripts/README.md) · [Application setup](app/README.md) · [Evidence catalogue](research/evidence/2026-12-11/README.md)
