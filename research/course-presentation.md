@@ -2,7 +2,7 @@
 
 **Title:** Forest Smoke Classification Using MobileNetV3-Small
 
-**Single research question:** Can a lightweight MobileNetV3-Small neural network effectively distinguish smoke from smoke-free forest images?
+**Proposed single research question (pending student approval):** How does training MobileNetV3-Small with additional smoke-image datasets affect false alarms and missed smoke?
 
 **Scope:** binary image classification, transfer learning, evaluation and CPU demonstration. Environmental anomaly and satellite prediction are closed negative experiments, outside the course presentation. Ground/air hardware is context only; no flight demonstration required.
 
@@ -14,7 +14,7 @@
 5. Boreal, Pyro-SDIS and D-Fire; smoke/no-smoke labels, training and evaluation separation (1:30).
 6. Personal contribution: adapt pretrained classifier, change training data and class weights; describe two representative configurations, not all fifteen (1:30).
 7. PyTorch code: preprocessing, feature extraction, two-class output, loss, inference (1:30).
-8. Results on the same pooled 5,808 evaluation entries: M01 accuracy 65.56%, M06 82.04%; D 82.27%; exploratory, overlapping entries and possible training overlap. More accuracy can mean lower recall. Show two representative rows only (2:00).
+8. Representative historical comparison on the same 4,306 D-Fire entries: M03 Boreal-only (54.48% accuracy, 1,759 false alarms, 201 missed smoke entries) versus M06 multi-source (85.11%, 152 false alarms, 489 misses). Training factors other than dataset also changed, and training/evaluation overlap is not ruled out. This is exploratory evidence, not an isolated causal comparison (2:00).
 9. Live CPU image demo: smoke and smoke-free image, show D + Joint agreement; deployed policy is separate from historical single-model results (2:00).
 10. Conclusion, limitations, references (1:30).
 
