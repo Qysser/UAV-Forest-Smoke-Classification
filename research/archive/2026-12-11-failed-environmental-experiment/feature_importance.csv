@@ -1,0 +1,13 @@
+feature,importance
+tx,0.145052
+soil_moisture_28_to_100cm_mean,0.118276
+soil_moisture_0_to_7cm_mean,0.103218
+relative_humidity_2m_min,0.099264
+p,0.086162
+rain_7d,0.083157
+ta,0.077255
+soil_moisture_7_to_28cm_mean,0.069433
+relative_humidity_2m_mean,0.068621
+rain_30d,0.056557
+tn,0.055623
+ff,0.037383
