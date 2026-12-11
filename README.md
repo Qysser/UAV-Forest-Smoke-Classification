@@ -45,7 +45,6 @@ Open the topic that interests you:
 | Research area | Explore |
 |---|---|
 | Project architecture and academic methods | [Scientific diagrams](docs/architecture.md) |
-| Interactive project explorer | [Download the interactive HTML map](https://raw.githubusercontent.com/Qysser/UAV-Forest-Smoke-Classification/main/docs/project-explorer.html) · save as HTML and open in a browser |
 | Names and training lineage of all models | [Model catalogue](research/model-catalogue.md) |
 | Training methodology, datasets and early experiments | [Research archive](research/README.md) |
 | Latest unified comparison and experimental limits | [Results report](research/evidence/2026-12-11/README.md) |
