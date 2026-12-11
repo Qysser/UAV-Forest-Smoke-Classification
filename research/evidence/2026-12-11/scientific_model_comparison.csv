@@ -1,0 +1,16 @@
+Scientific name,model_id,original_alias,accuracy_pct,smoke_recall_pct,false_alarms,missed_smoke
+20-Image Boreal Baseline,M01,Pilot,65.56,93.88,1771,229
+Boreal Equal-Weight Classifier,M02,Equal,65.79,97.57,1896,91
+Boreal Imbalance-Weighted Classifier,M03,Weighted,67.06,92.36,1627,286
+Boreal Double-Weight Classifier,M04,Double,66.46,93.16,1692,256
+Pyro-SDIS Fine-Tuned Classifier,M05,Pyro,48.09,33.09,510,2505
+Multi-Source Fine-Tuned Classifier,M06,Joint,82.04,76.12,149,894
+Local-Image Adapted Classifier,M07,App / App Before,81.44,74.76,133,945
+Local Equal-Weight Adaptation,M08,Same 1:1,81.42,74.71,132,947
+Local Smoke-Weighted Adaptation (2×),M09,Smoke ×2,81.84,75.64,143,912
+Local Smoke-Free-Weighted Adaptation (2×),M10,No Smoke ×2,80.87,73.50,119,992
+Local Smoke-Weighted Adaptation (4×),M11,Smoke ×4,82.13,76.26,149,889
+Partition-A Adapted Classifier,M12,Model A,81.46,74.73,131,946
+Partition-B Adapted Classifier,M13,Model B,82.02,75.96,144,900
+Partition-C Adapted Classifier,M14,Model C,82.21,76.39,149,884
+Partition-D Adapted Classifier,M15,Model D,82.27,76.52,151,879

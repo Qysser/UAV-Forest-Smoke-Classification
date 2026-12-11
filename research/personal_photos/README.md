@@ -1,15 +1,15 @@
-# Four copies of the current smoke model
+# Local-image class-weight adaptation experiment
 
 **Question.** How does the importance assigned to each class during additional training affect false alarms and missed smoke on an owner's held-out photos?
 
-All four copies start independently from [the desktop model](../../app/models/smoke_new_photos.pt). Its last training stage used 18 images per class. The class weight formula was `36 / (2 × 18) = 1` for each class. The experiment keeps the visual layers fixed and updates only the two-output layer with five full-batch Adam steps at a learning rate of 0.0001, as in that stage.
+All four copies start independently from [Local-Image Adapted Classifier (M07)](../../app/models/smoke_new_photos.pt). Its last training stage used 18 images per class. The class weight formula was `36 / (2 × 18) = 1` for each class. The experiment keeps the visual layers fixed and updates only the two-output layer with five full-batch Adam steps at a learning rate of 0.0001, as in that stage.
 
-| Saved variant | Smoke-free loss weight | Smoke loss weight |
+| Scientific model / saved variant | Smoke-free loss weight | Smoke loss weight |
 |---|---:|---:|
-| `same_1_1.pt` | 1 | 1 |
-| `smoke_x2.pt` | 1 | 2 |
-| `no_smoke_x2.pt` | 2 | 1 |
-| `smoke_x4.pt` | 1 | 4 |
+| M08 — Local Equal-Weight Adaptation · `same_1_1.pt` | 1 | 1 |
+| M09 — Local Smoke-Weighted Adaptation (2×) · `smoke_x2.pt` | 1 | 2 |
+| M10 — Local Smoke-Free-Weighted Adaptation (2×) · `no_smoke_x2.pt` | 2 | 1 |
+| M11 — Local Smoke-Weighted Adaptation (4×) · `smoke_x4.pt` | 1 | 4 |
 
 ### Prepare your photos
 
@@ -38,9 +38,9 @@ The default evaluates **all** held-out images in one seeded random order. For a 
 
 ### Which models are compared?
 
-- **Current app** (`app_before`) and **first project pilot** (`pilot_20`) are tested with their saved parameters.
+- **Local-Image Adapted Classifier (M07)** (`app_before`) and **20-Image Boreal Baseline (M01)** (`pilot_20`) are tested with their saved parameters.
 - **Official MobileNetV3-Small** uses Torchvision's [ImageNet-1K weights](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html). Its original 1,000-class answer for every test image is recorded in `imagenet_raw_top1`. Its binary accuracy is undefined because its outputs use ImageNet labels. A separate reference, `imagenet_with_new_head`, fits a fresh two-class head on the personal training set with equal weights and the same five-step budget. The official weights download on the first run. If that download is unavailable, the summary covers the project models and the console identifies the missing reference.
-- **Four continued models** use the class weights in the table above. Comparing `app_before` with `same_1_1` measures what additional training on the new photos changed. Comparing the four continued models isolates the class-weight setting under this protocol.
+- **Four local class-weight adaptations (M08–M11)** use the class weights in the table above. Comparing `app_before` with `same_1_1` measures what additional training on the new photos changed. Comparing the four continued models isolates the class-weight setting under this protocol.
 
 ### Read your results
 
@@ -56,3 +56,5 @@ Open the `research/runs/personal_...` directory printed by the program. Each run
 | Four `.pt` files | The four trained variants. The desktop app continues to load its existing checkpoint. |
 
 Interpret the ranking on this particular test set. Use a fresh set of flights or events to confirm a model chosen after seeing these scores.
+
+[Model catalogue](../model-catalogue.md) · [Unified results](../evidence/2026-12-11/README.md)
