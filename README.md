@@ -22,3 +22,7 @@ Abdul Mohaimen Raad · Politehnica University of Timișoara · Smart Vehicle Sys
 [Application and setup](app/README.md)
 
 [Future field studies and ground-station features](research/fieldwork-roadmap.md)
+
+## 3. December 11 unified evaluation and next phase
+
+[New evaluation report and raw historical evidence](research/evidence/2026-12-11/README.md). Selected candidate: D + Joint + Equal weighted soft voting, 87.43% pooled exploratory accuracy; overlapping test entries, not independent validation. The legacy app described above is still the repository version. [Read-only weather context prototype](app/context/README.md).
