@@ -32,4 +32,23 @@ python app/context/weather_collector.py --latitude 45.7461668 --longitude 21.229
 python app/context/weather_collector.py --latitude 45.7461668 --longitude 21.2293566 --sensor-id S1
 ```
 
-Tests (from app/context): `python -m unittest -v test_weather_collector`. Collector integration is the next local test.
+Tests (from app/context): `python -m unittest -v test_weather_collector`. The first database write succeeded on 11 December 2026 at 15:11 UTC (S1, STORED).
+
+## Event-driven environmental context
+
+The collection service combines periodic refresh with event-driven acquisition. It requests current environmental data on activation, sensor detection, periodic survey observations, image receipt and on-demand analysis. Each request is linked to its triggering event in `event_weather_context`; repeated source observations reuse the existing weather record without losing event associations. Database initialization adds the new table to existing installations.
+
+| Trigger | Purpose |
+|---|---|
+| activation | Initialize context at system startup |
+| sensor_detection | Associate context with a sensor observation |
+| periodic_survey | Associate context with a survey observation |
+| image_received | Associate current context with incoming imagery |
+| on_demand | Refresh context when requested by an analysis module |
+| periodic_refresh | Maintain the environmental time series |
+
+The callable interface is `refresh_for_event(sensor_id, latitude, longitude, trigger, event_id)`. Application callbacks and station integration are the next development stage. Image capture time and weather retrieval time are distinct metadata; current weather is not a historical reconstruction for archived images.
+
+```powershell
+python app/context/weather_collector.py --latitude 45.7461668 --longitude 21.2293566 --sensor-id S1 --trigger sensor_detection --event-id test-S1-001 --once
+```
