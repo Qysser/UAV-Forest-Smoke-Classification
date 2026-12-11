@@ -97,6 +97,8 @@ def main():
         args.yaml = found[0]
     groups, seen, sources = {}, {}, {}
     shared_training_sources = set()
+    training_copies = {}
+    skipped_copies = []
     splits = [f"train_{x}" for x in "ABCD"] + ["test_shared","test_shared_2"]
     for split in splits:
         records = annotations(first, args.yaml) if split == "test_shared" else labelled(data / split)
@@ -109,15 +111,23 @@ def main():
                     raise ValueError(f"Conflicting reference labels: {path}")
                 continue
             local[sha] = label
-            for key, index in ((sha, seen), (source, sources)):
+            for key, index in ((source, sources), (sha, seen)):
                 if not key:
                     continue
                 prev = index.setdefault(key, (split, path))
                 if prev[0] != split and (prev[0].startswith("train") or split.startswith("train")):
-                    if index is sources and prev[0].startswith("train") and split.startswith("train"):
+                    if not (prev[0].startswith("train") and split.startswith("train")):
+                        raise ValueError(f"Training/test overlap: {prev[1]} and {path}")
+                    if index is sources:
                         shared_training_sources.add((source, prev[0], split))
-                    else:
-                        raise ValueError(f"Training overlap: {prev[1]} and {path}")
+            if split.startswith("train"):
+                if sha in training_copies:
+                    first_path, first_label = training_copies[sha]
+                    if label != first_label:
+                        raise ValueError(f"Conflicting training labels: {first_path} and {path}")
+                    skipped_copies.append((sha, label, first_path.relative_to(data), path.relative_to(data)))
+                    continue
+                training_copies[sha] = (path, label)
             photos.append(Photo(path, label, sha, source))
         counts = Counter(p.label for p in photos)
         if not photos or (split.startswith("train") and set(counts) != set(LABELS)):
@@ -131,6 +141,8 @@ def main():
     runs.mkdir(exist_ok=True, parents=True)
     run = Path(tempfile.mkdtemp(prefix="separate_", dir=runs))
     print("Run folder:", run, flush=True)
+    write_rows(run / "skipped_training_copies.csv", ("sha256","label","kept","skipped"), skipped_copies)
+    print("Exact copies skipped across training folders:", len(skipped_copies), flush=True)
     write_rows(run / "shared_training_sources.csv", ("source", "first_group", "other_group"), sorted(shared_training_sources))
     print("Shared training source/group pairs:", len(shared_training_sources), flush=True)
     heads = {"app_before": base.classifier}
