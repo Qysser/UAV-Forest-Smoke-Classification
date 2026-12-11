@@ -7,3 +7,8 @@ __pycache__/
 /research/runs/
 /data/personal/
 *.docx
+
+# Local environmental observations
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
