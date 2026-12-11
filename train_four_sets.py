@@ -26,6 +26,27 @@ def labelled(folder):
             yield path, label, source_id(path, group)
 
 
+def read_box_classes(label, mapping):
+    ids = set()
+    for line_no, line in enumerate(label.read_text(encoding="utf-8-sig").splitlines(), 1):
+        fields = line.split()
+        if not fields:
+            continue
+        if len(fields) != 5:
+            raise ValueError(f"line {line_no}: expected 5 fields, found {len(fields)}")
+        try:
+            class_id = int(fields[0])
+            coordinates = [float(value) for value in fields[1:]]
+        except ValueError as exc:
+            raise ValueError(f"line {line_no}: invalid number in {line!r}") from exc
+        if class_id not in mapping:
+            raise ValueError(f"line {line_no}: class {class_id} absent from YAML")
+        if not all(0 <= value <= 1 for value in coordinates):
+            raise ValueError(f"line {line_no}: coordinates outside [0,1]: {fields[1:]}")
+        ids.add(class_id)
+    return ids
+
+
 def annotations(folder, names_file, skipped):
     import yaml
     names = yaml.safe_load(names_file.read_text(encoding="utf-8-sig"))["names"]
@@ -57,15 +78,11 @@ def annotations(folder, names_file, skipped):
             skipped.append((path.relative_to(folder).as_posix(), reason))
             continue
         label = matches[0]
-        ids = set()
-        for line in label.read_text(encoding="utf-8-sig").splitlines():
-            if not line.strip():
-                continue
-            fields = line.split()
-            number = int(fields[0])
-            if len(fields) != 5 or number not in mapping or not all(0 <= float(n) <= 1 for n in fields[1:]):
-                raise ValueError(f"Invalid YOLO annotation: {label}")
-            ids.add(number)
+        try:
+            ids = read_box_classes(label, mapping)
+        except (ValueError, OSError) as exc:
+            skipped.append((path.relative_to(folder).as_posix(), f"{label.relative_to(folder)}: {exc}"))
+            continue
         yield path, "smoke" if ids & smoke else "no_smoke", source_id(path, imgs)
 
 
