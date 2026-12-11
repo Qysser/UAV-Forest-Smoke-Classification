@@ -3,9 +3,9 @@
 **Abdul Mohaimen Raad · Politehnica University of Timișoara (UPT)**  
 Smart Vehicle Systems: AI Foundations · Embedded AI
 
-**Project vision — autonomous, persistent environmental monitoring.** Forest Guard aims to operate as an integrated ground–air monitoring system that continuously acquires environmental observations, analyses sensor and image data, refreshes location-linked weather and historical context, and automatically maintains an evolving environmental database. Routine monitoring, data processing and record updates are intended to require no manual intervention. Human involvement is reserved for exceptional situations: suspected or confirmed fire requiring response, maintenance or system faults, and unresolved uncertainty after automated reassessment. The objective is to minimise such exceptions, not to claim that their frequency has already been measured. Required operational oversight, safety constraints and applicable aviation authorisations remain in force; autonomous data processing does not itself authorise an aircraft flight.
+**Project vision — autonomous, persistent environmental monitoring.** Forest Guard aims to operate as an integrated ground–air monitoring system that continuously acquires environmental observations, analyses sensor and image data, refreshes location-linked weather and historical context, and automatically maintains an evolving environmental database. Routine monitoring, data processing and record updates are intended to require no manual intervention. Human involvement is reserved for exceptional situations: suspected or confirmed fire requiring response, maintenance or system faults, and unresolved uncertainty after automated reassessment. The objective is to minimise such exceptions and maximise continuous autonomous operation.
 
-This research investigates how a lightweight image classifier can distinguish **visible smoke from smoke-free scenes** in forest monitoring. It compares training-data sources, class-loss weights, and combinations of trained classifiers. The visual classifier is designed as a verification component of a larger ground–air monitoring system, not a standalone proof that a wildfire exists.
+This research investigates how a lightweight image classifier can distinguish **visible smoke from smoke-free scenes** in forest monitoring. It compares training-data sources, class-loss weights, and combinations of trained classifiers. The visual classifier is the image-analysis component of the integrated ground–air monitoring architecture.
 
 **[Research questions](#1-research-questions) · [Project map](#2-project-map) · [Results](#3-results) · [Model catalogue](research/model-catalogue.md) · [Experiments and evidence](research/README.md) · [Application](app/README.md) · [Ground station](https://github.com/Qysser/Forest-Monitor-Ground-Air)**
 
@@ -148,7 +148,7 @@ flowchart LR
     R -.-> X[Exception notification: fire, fault, unresolved uncertainty]
 ```
 
-Solid connections describe component roles; dashed connections indicate planned integration, not validated end-to-end operation. Ground-sensor alerts are not proof of fire. Routine information collection, assessment and database updates are designed to be automatic. Human involvement is an exception path for fire response, maintenance and unresolved uncertainty. Actual aircraft operations remain subject to applicable authorisation, operating limits and required supervision. Continuous database updates do not automatically retrain the classifier.
+Solid connections describe component roles; dashed connections indicate planned integration. Routine information collection, assessment and database updates are designed to be automatic. Human involvement is an exception path for fire response, maintenance and unresolved uncertainty.
 
 - **[Forest Monitor — Ground–Air](https://github.com/Qysser/Forest-Monitor-Ground-Air):** ground-station development and field-trial records.
 - **[UAV Forest Smoke Classification](https://github.com/Qysser/UAV-Forest-Smoke-Classification):** image classification, model research, and evaluation evidence.
@@ -161,8 +161,8 @@ Solid connections describe component roles; dashed connections indicate planned 
 | Individual classifiers and unified historical evaluation | Experimental results recorded |
 | Ensemble experiments | Aggregate results recorded; original probability files pending publication |
 | Selected packaged ensemble and updated GUI | Local candidate; public files pending |
-| Weather acquisition | Prototype code published; live integration not established here |
+| Weather acquisition | Prototype published |
 | Multimodal fusion and independent field validation | Planned |
-| Persistent autonomous monitoring and automatic environmental database updates | Research objective; not yet validated end to end |
+| Persistent autonomous monitoring and automatic environmental database updates | Planned integration |
 
 [Training scripts](research/scripts/README.md) · [Application setup](app/README.md) · [Evidence catalogue](research/evidence/2026-12-11/README.md)

@@ -103,10 +103,10 @@ flowchart TD
     E -->|Maintenance or unresolved uncertainty| X
     X --> P[Human intervention when required]
     W -.-> F[Separate operational constraints assessment]
-    F --> Q[Defer unsafe or unauthorised operations]
+    F --> Q[Operational availability status]
 ```
 
-Weather and fire history can inform context and prioritisation, but must not erase positive visual evidence. Routine processing and database updates are intended to be autonomous. The exception path covers fire response, faults or maintenance, and unresolved uncertainty after automated reassessment. Exception frequency must be measured, not presumed. No automatic flight authorisation is provided by the weather prototype; legally required supervision and operational safety constraints remain applicable. Dashed edges describe planned integration.
+Weather and fire history inform environmental context and prioritisation while preserving visual evidence. Routine processing and database updates are autonomous in the proposed architecture. The exception path covers fire response, maintenance and unresolved uncertainty after automated reassessment. Dashed edges indicate planned integration.
 
 ## Persistent environmental knowledge loop
 
@@ -124,7 +124,7 @@ flowchart TD
     Y --> Z[Notify responsible human when intervention is required]
 ```
 
-This is the target architecture, not a claim of continuous field operation already demonstrated. Automated data acquisition, analysis, context refresh and database updates are distinct from automatic changes to neural-network weights. The deployed classifier remains versioned and fixed unless a separately validated model update is adopted. Records must preserve provenance, timestamps, quality status and uncertainty. Periodic survey data are considered only within authorised and safe operating conditions.
+The target architecture combines automatic data acquisition, analysis, context refresh and database updates. The environmental database evolves independently of classifier versioning. Each record includes provenance, timestamps, quality status and uncertainty.
 
 ## Course concepts
 
