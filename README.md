@@ -3,9 +3,9 @@
 **Abdul Mohaimen Raad · Politehnica University of Timișoara (UPT)**  
 Smart Vehicle Systems: AI Foundations · Embedded AI
 
-**Project vision — autonomous, persistent environmental monitoring.** Forest Guard aims to operate as an integrated ground–air monitoring system that continuously acquires environmental observations, analyses sensor and image data, refreshes location-linked weather and historical context, and automatically maintains an evolving environmental database. Routine monitoring, data processing and record updates are intended to require no manual intervention. Human involvement is reserved for exceptional situations: suspected or confirmed fire requiring response, maintenance or system faults, and unresolved uncertainty after automated reassessment. The objective is to minimise such exceptions and maximise continuous autonomous operation.
-
 This research investigates how a lightweight image classifier can distinguish **visible smoke from smoke-free scenes** in forest monitoring. It compares training-data sources, class-loss weights, and combinations of trained classifiers. The visual classifier is the image-analysis component of the integrated ground–air monitoring architecture.
+
+**Project vision — autonomous, persistent environmental monitoring.** Forest Guard aims to operate as an integrated ground–air monitoring system that continuously acquires environmental observations, analyses sensor and image data, refreshes location-linked weather and historical context, and automatically maintains an evolving environmental database. Routine monitoring, data processing and record updates are intended to require no manual intervention. Human involvement is reserved for exceptional situations: suspected or confirmed fire requiring response, maintenance or system faults, and unresolved uncertainty after automated reassessment. The objective is to minimise such exceptions and maximise continuous autonomous operation.
 
 **[Research questions](#1-research-questions) · [Project map](#2-project-map) · [Results](#3-results) · [Model catalogue](research/model-catalogue.md) · [Experiments and evidence](research/README.md) · [Application](app/README.md) · [Ground station](https://github.com/Qysser/Forest-Monitor-Ground-Air)**
 
