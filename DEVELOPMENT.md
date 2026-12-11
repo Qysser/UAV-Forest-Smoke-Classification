@@ -74,3 +74,11 @@ The ensemble decided 672 of 675 images (99.56% coverage). Of those decisions, 63
 4. Save the per-image votes and summary with the model versions. The four variants share a starting checkpoint, so measure how often they agree on the same mistake.
 
 [Flight integration roadmap](research/fieldwork-roadmap.md)
+
+## Separate training sets and two test reports
+
+Run `python -m pip install pyyaml` in the project environment. From the project root run `python train_four_sets.py --data "PATH/TO/EXPERIMENT" --yaml "PATH/TO/ORIGINAL/data.yaml"`. With exactly one YAML in the experiment root or test_shared, the YAML argument is optional.
+
+Each model starts from the same desktop checkpoint. A–D use train_A through train_D respectively (smoke and no_smoke subfolders), equal loss weights and five full-batch head updates. Both test sets use the identical four trained models plus the original app baseline. test_shared pairs images with same-stem YOLO text files in labels; empty annotations mean no labelled smoke. test_shared_2 uses the smoke/no_smoke folder names as provisional references. Keep frames of each flight or video together; exact hashes and identifiable source IDs are checked against the new training splits. Overlap with historical training requires a separate check.
+
+Open the printed run folder for model_A.pt through model_D.pt and separate test_shared and test_shared_2 reports. Each summary.csv lists all individual models, the baseline and the vote. Each inspect.csv flags disagreements for manual inspection, including ties. Training and scoring never edit source labels.
