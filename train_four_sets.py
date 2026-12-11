@@ -26,7 +26,7 @@ def labelled(folder):
             yield path, label, source_id(path, group)
 
 
-def annotations(folder, names_file):
+def annotations(folder, names_file, skipped):
     import yaml
     names = yaml.safe_load(names_file.read_text(encoding="utf-8-sig"))["names"]
     mapping = dict(enumerate(names)) if isinstance(names, list) else {int(k): v for k, v in names.items()}
@@ -34,14 +34,29 @@ def annotations(folder, names_file):
     if not smoke:
         raise ValueError(f"No smoke class in {names_file}")
     print("Annotation classes:", mapping)
-    imgs = folder / "images"
-    if not imgs.is_dir():
-        imgs = folder
-    for path in images(imgs):
+    by_name = {}
+    for txt in folder.rglob("*"):
+        if txt.is_file() and txt.suffix.lower() == ".txt" and any(
+                p.lower() == "labels" for p in txt.relative_to(folder).parts[:-1]):
+            by_name.setdefault(txt.stem.casefold(), []).append(txt)
+    paths = images(folder)
+    frequency = Counter(p.stem.casefold() for p in paths)
+    for path in paths:
+        imgs = next((p for p in path.parents if p.is_relative_to(folder)
+                     and p.name.lower() == "images"), folder)
         rel = path.relative_to(imgs).with_suffix(".txt")
-        label = folder / "labels" / rel
-        if not label.is_file():
-            raise ValueError(f"Missing annotation: {label}")
+        candidates = {folder / "labels" / rel, path.with_suffix(".txt")}
+        if imgs != folder:
+            candidates.add(imgs.parent / "labels" / rel)
+        matches = [p for p in candidates if p.is_file()]
+        key = path.stem.casefold()
+        if not matches and frequency[key] == 1:
+            matches = by_name.get(key, [])
+        if len(matches) != 1:
+            reason = "missing or ambiguous annotation"
+            skipped.append((path.relative_to(folder).as_posix(), reason))
+            continue
+        label = matches[0]
         ids = set()
         for line in label.read_text(encoding="utf-8-sig").splitlines():
             if not line.strip():
@@ -100,8 +115,9 @@ def main():
     training_copies = {}
     skipped_copies = []
     splits = [f"train_{x}" for x in "ABCD"] + ["test_shared","test_shared_2"]
+    skipped_annotations = []
     for split in splits:
-        records = annotations(first, args.yaml) if split == "test_shared" else labelled(data / split)
+        records = annotations(first, args.yaml, skipped_annotations) if split == "test_shared" else labelled(data / split)
         photos = []
         local = {}
         for path, label, source in records:
@@ -129,6 +145,8 @@ def main():
                     continue
                 training_copies[sha] = (path, label)
             photos.append(Photo(path, label, sha, source))
+        if split == "test_shared" and skipped_annotations:
+            print(f"Excluded {len(skipped_annotations)} unscored images; first: {skipped_annotations[0]}", flush=True)
         counts = Counter(p.label for p in photos)
         if not photos or (split.startswith("train") and set(counts) != set(LABELS)):
             raise ValueError(f"Check image counts in {split}: {counts}")
@@ -141,6 +159,7 @@ def main():
     runs.mkdir(exist_ok=True, parents=True)
     run = Path(tempfile.mkdtemp(prefix="separate_", dir=runs))
     print("Run folder:", run, flush=True)
+    write_rows(run / "unscored_annotations.csv", ("image","reason"), skipped_annotations)
     write_rows(run / "skipped_training_copies.csv", ("sha256","label","kept","skipped"), skipped_copies)
     print("Exact copies skipped across training folders:", len(skipped_copies), flush=True)
     write_rows(run / "shared_training_sources.csv", ("source", "first_group", "other_group"), sorted(shared_training_sources))
