@@ -55,6 +55,17 @@ flowchart TD
 
 The vote decided 407/409 images (99.51% coverage), with 372/407 correct automatic decisions (91.40%). The single desktop model got 373/409 correct (91.20%). Both percentages use different denominators. The two ties moved one previously missed smoke image and one previously correct clear image to review. All 407 automatic labels matched the desktop model. This replay used the saved votes. A fresh-flight evaluation remains pending.
 
+### Batch inference on 675 labelled photos
+
+The project owner ran all four checkpoints on the test photographs on the laptop. The terminal reported:
+
+| Reference | Voted smoke | Voted no smoke | Human review |
+|---|---:|---:|---:|
+| Smoke (337) | 304 | 32 | 1 |
+| No smoke (338) | 9 | 327 | 2 |
+
+The ensemble decided 672 of 675 images (99.56% coverage). Of those decisions, 631 were correct (93.90%). It missed 32 of 337 smoke images (9.50%) and raised false alarms on 9 of 338 clear images (2.66%). The three review outcomes are counted separately. The terminal summary does not distinguish ties from unavailable votes. The earlier 409-image collection had a different class balance. A direct comparison with the single model requires evaluating it on this same 675-image list. Historical training overlap has not been checked for this batch.
+
 **Evaluation plan**
 
 1. Check the expected outcomes for all vote splits from 0–4 to 4–0, including ties and unavailable votes.
