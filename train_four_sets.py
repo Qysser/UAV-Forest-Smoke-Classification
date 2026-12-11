@@ -96,6 +96,7 @@ def main():
             raise SystemExit("Supply --yaml with the original annotation dataset YAML (names field).")
         args.yaml = found[0]
     groups, seen, sources = {}, {}, {}
+    shared_training_sources = set()
     splits = [f"train_{x}" for x in "ABCD"] + ["test_shared","test_shared_2"]
     for split in splits:
         records = annotations(first, args.yaml) if split == "test_shared" else labelled(data / split)
@@ -113,7 +114,10 @@ def main():
                     continue
                 prev = index.setdefault(key, (split, path))
                 if prev[0] != split and (prev[0].startswith("train") or split.startswith("train")):
-                    raise ValueError(f"Training overlap: {prev[1]} and {path}")
+                    if index is sources and prev[0].startswith("train") and split.startswith("train"):
+                        shared_training_sources.add((source, prev[0], split))
+                    else:
+                        raise ValueError(f"Training overlap: {prev[1]} and {path}")
             photos.append(Photo(path, label, sha, source))
         counts = Counter(p.label for p in photos)
         if not photos or (split.startswith("train") and set(counts) != set(LABELS)):
@@ -127,6 +131,8 @@ def main():
     runs.mkdir(exist_ok=True, parents=True)
     run = Path(tempfile.mkdtemp(prefix="separate_", dir=runs))
     print("Run folder:", run, flush=True)
+    write_rows(run / "shared_training_sources.csv", ("source", "first_group", "other_group"), sorted(shared_training_sources))
+    print("Shared training source/group pairs:", len(shared_training_sources), flush=True)
     heads = {"app_before": base.classifier}
     for letter, name in zip("ABCD", NAMES):
         photos = groups["train_" + letter]
