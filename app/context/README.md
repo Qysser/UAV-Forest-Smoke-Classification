@@ -52,3 +52,12 @@ The callable interface is `refresh_for_event(sensor_id, latitude, longitude, tri
 ```powershell
 python app/context/weather_collector.py --latitude 45.7461668 --longitude 21.2293566 --sensor-id S1 --trigger sensor_detection --event-id test-S1-001 --once
 ```
+
+### Event-linkage experiment — 11 December 2026
+
+| Event | UTC request | Source observation | Result |
+|---|---|---|---|
+| Initial collection | 15:11:38 | 15:00 | STORED |
+| S1-TEST-001 (simulated sensor detection) | 15:14:47 | 15:00 | UNCHANGED |
+
+The second request returned the same observation timestamp and successfully recorded a new event association without inserting a duplicate weather observation. This experiment verifies the live weather request and event-driven database interface using a simulated sensor event.
