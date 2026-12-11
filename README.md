@@ -166,3 +166,8 @@ Solid connections describe component roles; dashed connections indicate planned 
 | Persistent autonomous monitoring and automatic environmental database updates | Planned integration |
 
 [Training scripts](research/scripts/README.md) · [Application setup](app/README.md) · [Evidence catalogue](research/evidence/2026-12-11/README.md)
+
+
+## Integrated Forest Guard desktop
+
+The shared application and its development roadmap are maintained in the [desktop integration branch](https://github.com/Qysser/Forest-Monitor-Ground-Air/tree/integration/forest-guard-desktop/desktop). This work integrates registered sensor observations, environmental context and the evaluated visual classification component while preserving this repository's independent research and engineering history.
