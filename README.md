@@ -1,93 +1,87 @@
 # Forest Guard | UAV Forest Smoke Classification
 
+**False Alarm Reduction in CNN-Based Forest Smoke Classification Using MobileNetV3-Small**  
+*Improving Classification Reliability While Minimizing Missed Smoke Detections*
+
 **Abdul Mohaimen Raad · Politehnica University of Timișoara (UPT)**  
 Smart Vehicle Systems: AI Foundations · Embedded AI
 
-This research investigates how a lightweight image classifier can distinguish **visible smoke from smoke-free scenes** in forest monitoring. It compares training-data sources, class-loss weights, and combinations of trained classifiers. The visual classifier is the image-analysis component of the integrated ground–air monitoring architecture.
+This research investigates how to reduce false smoke alarms while minimizing missed detections using a lightweight CNN-based image classifier. Repeated false alerts can undermine confidence in automated monitoring, cause alarm fatigue, and increase operational costs through unnecessary inspections and UAV missions. Missing visible smoke, however, may delay recognition of a potential wildfire.
 
-**Project vision — autonomous, persistent environmental monitoring.** Forest Guard aims to operate as an integrated ground–air monitoring system that continuously acquires environmental observations, analyses sensor and image data, refreshes location-linked weather and historical context, and automatically maintains an evolving environmental database. Routine monitoring, data processing and record updates are intended to require no manual intervention. Human involvement is reserved for exceptional situations: suspected or confirmed fire requiring response, maintenance or system faults, and unresolved uncertainty after automated reassessment. The objective is to minimise such exceptions and maximise continuous autonomous operation.
+MobileNetV3-Small was selected for its lightweight architecture, pretrained visual features and suitability for local CPU inference. The project evaluates class weighting, multi-source fine-tuning, ensemble learning and decision threshold selection. It also proposes a secondary verification path for potentially missed smoke observations.
 
-**[Research questions](#1-research-questions) · [Project map](#2-project-map) · [Results](#3-results) · [Model catalogue](research/model-catalogue.md) · [Experiments and evidence](research/README.md) · [Application](app/README.md) · [Ground station](https://github.com/Qysser/Forest-Monitor-Ground-Air)**
+**[Research objectives](#1-research-objectives) · [Project map](#2-project-map) · [Results](#3-results) · [Selected architecture](#4-selected-visual-architecture) · [Ground–air ecosystem](#5-groundair-project-ecosystem) · [Reproduction and status](#6-reproduction-and-status)**
 
-## 1. Research questions
+## 1. Research objectives
 
-1. How do false alarms and missed smoke change after training on images from a different source? (Transfer learning / domain adaptation.)
-2. How does changing the relative loss weight of smoke and smoke-free images affect false alarms and missed smoke? (Class weighting.)
-3. Does independently adapting a classifier to different training subsets improve classification when their predictions are combined? (Ensemble learning / majority voting.)
-4. Can combining classifiers with high accuracy and classifiers with high smoke recall outperform the best individual classifier? (Complementary errors / soft voting.)
-5. How do ensemble weights and the decision threshold affect the trade-off between missed smoke and false alarms? (Weighted soft voting / threshold selection.)
-6. Can location-linked weather, ground-sensor observations and fire-history data improve autonomous environmental assessment without suppressing valid visual smoke alerts? (Context-aware multimodal fusion; future research.)
-7. Can continuous, automated environmental data acquisition and knowledge-base updates reduce routine human involvement while maintaining reliable monitoring and exception reporting? (Persistent monitoring / exception-based intervention; future research.)
+**Research question:** How can MobileNetV3-Small be improved to reduce false alarms while minimizing missed smoke detections in forest imagery?
 
-Questions 1–5 have exploratory experimental evidence; questions 6–7 are open research directions.
+| Research direction | Purpose |
+|---|---|
+| Class weighting | Reduce bias towards smoke-positive training images. |
+| Multi-source fine-tuning | Adapt visual features to more diverse imagery. |
+| Ensemble learning | Exploit complementary classifier errors. |
+| Decision threshold selection | Balance false alarms and missed smoke. |
+| Secondary verification (proposed) | Reassess negative visual decisions when independent evidence suggests a potential fire. |
+
+The first four directions have exploratory experimental evidence. Secondary verification and autonomous multimodal assessment remain future research. This is image-level smoke classification, not fire confirmation or smoke localization.
+
+Background: [Hashemzadeh et al., 2022 — CNN-based smoke detection and false alarms](https://doi.org/10.1016/j.asoc.2022.109496) · [Howard et al., 2019 — Searching for MobileNetV3](https://arxiv.org/abs/1905.02244)
 
 ## 2. Project map
 
 ```mermaid
 flowchart TD
-    FG[Forest Guard] --> AI[Visual smoke classification]
-    FG --> G[Ground sensing and station]
-    FG --> ENV[Environmental context]
-    AI --> DS[Datasets and preprocessing]
-    AI --> TR[Transfer learning and class weighting]
-    AI --> EN[Ensemble learning]
-    DS --> EV[Unified evaluation]
-    TR --> EV
-    EN --> EV
-    EV --> OUT[Selected visual model]
-    G --> INT[Future autonomous environmental assessment]
-    ENV --> INT
-    OUT --> INT
-    INT --> DB[Automatic environmental database update]
-    DB --> LOOP[Continuous monitoring cycle]
-    LOOP --> G
-    INT -.-> EX{Exceptional condition?}
-    EX -->|Fire response| H[Human intervention if required]
-    EX -->|Maintenance or unresolved uncertainty| H
-    EX -->|No| LOOP
-    style OUT fill:#dbeafe,stroke:#2563eb,color:#172554
-    style INT stroke-dasharray:5 5
+    A[Forest smoke classification] --> B[MobileNetV3-Small baseline]
+    B --> C[Class weighting]
+    C --> D[Multi-source fine-tuning]
+    D --> E[Individual classifiers]
+    E --> F[Ensemble and threshold experiments]
+    E --> G[Comparative evaluation]
+    F --> G
+    G --> H[Selected visual candidate E04]
+    H -.-> I[Proposed secondary verification]
+    style H fill:#dceee0,stroke:#36734c,color:#173d29
+    style I stroke-dasharray:5 5
 ```
-
-Open the topic that interests you:
 
 | Research area | Explore |
 |---|---|
-| Project architecture and academic methods | [Scientific diagrams](docs/architecture.md) |
-| Names and training lineage of all models | [Model catalogue](research/model-catalogue.md) |
-| Training methodology, datasets and early experiments | [Research archive](research/README.md) |
-| Latest unified comparison and experimental limits | [Results report](research/evidence/2026-12-11/README.md) |
-| Raw per-image predictions and CSV metrics | [Evidence directory](research/evidence/2026-12-11/historical/) |
+| Scientific diagrams and architecture | [Architecture](docs/architecture.md) |
+| Model names and training lineage | [Model catalogue](research/model-catalogue.md) |
+| Datasets, training and early experiments | [Research archive](research/README.md) |
+| Unified evaluation and limitations | [Results report](research/evidence/2026-12-11/README.md) |
+| Per-image predictions and CSV metrics | [Evidence directory](research/evidence/2026-12-11/historical/) |
 | Desktop classifier and setup | [Application guide](app/README.md) |
-| Weather integration | [Internet context prototype](app/context/README.md) |
-| Ground station, sensing and UAV integration | [Forest Monitor — Ground–Air](https://github.com/Qysser/Forest-Monitor-Ground-Air) · [Fieldwork roadmap](research/fieldwork-roadmap.md) |
+| Weather acquisition | [Internet context prototype](app/context/README.md) |
+| Ground sensing and UAV integration | [Ground–Air project](https://github.com/Qysser/Forest-Monitor-Ground-Air) · [Fieldwork roadmap](research/fieldwork-roadmap.md) |
 
 <details>
 <summary><strong>Data sources and training design</strong></summary>
 
-The project uses Boreal Forest Fire, Pyro-SDIS, D-Fire and smaller local image collections. The early classifiers adapt an ImageNet-pretrained network by replacing its classification head; later training updates selected feature blocks. Subsequent local experiments keep feature layers fixed and vary training subsets or class weights.
+Boreal Forest Fire, Pyro-SDIS, D-Fire and smaller local image collections are used. Early experiments replace the ImageNet-pretrained classification head. Later experiments selectively fine-tune feature blocks or vary training subsets and class weights with fixed feature extractors.
 
 [Dataset links and training details](research/README.md) · [Class-weight experiment](research/personal_photos/README.md)
 </details>
 
 <details>
-<summary><strong>What does ensemble learning mean here?</strong></summary>
+<summary><strong>Ensemble methods</strong></summary>
 
-A hard-voting ensemble counts class decisions; a soft-voting ensemble averages smoke scores. A weighted soft-voting ensemble assigns different influence to its members. The selected candidate combines a partition-adapted classifier, a multi-source classifier and a high-recall Boreal classifier. The weights and threshold were explored on the available collections, not independently validated.
+Majority voting combines class decisions. Equal-weight soft voting averages smoke scores; weighted soft voting assigns different influence to classifiers. Ensemble members and thresholds were explored on available evaluation data and have not been independently validated.
 
-[See the model catalogue](research/model-catalogue.md) · [See the ensemble architecture](docs/architecture.md#weighted-ensemble)
+[Model catalogue](research/model-catalogue.md) · [Ensemble architecture](docs/architecture.md#weighted-ensemble)
 </details>
 
 ## 3. Results
 
-### Earlier controlled comparisons
+### Earlier experiments
 
 | Research change | Observed outcome | Evaluation collection |
 |---|---|---|
 | Increase smoke-free class loss weight from 1 to 16.43 | False alarms 28 → 15; misses 1 → 2 | 1,132 Karkkila entries |
 | Further train on Pyro-SDIS and D-Fire instead of Boreal-only training | Accuracy 54.48% → 85.11%; false alarms 1,759 → 152; misses 201 → 489 | Same 4,306 D-Fire entries |
 
-These are separate historical evaluations, not directly interchangeable with the later pooled comparison. The training-source comparison also changes other training factors. [Original experiments](research/README.md)
+These are separate historical evaluations, not interchangeable with the pooled evaluation below. The training-source comparison also changes other training factors. [Original experiments](research/README.md)
 
 ### Unified evaluation (11 December 2026)
 
@@ -100,13 +94,13 @@ These are separate historical evaluations, not directly interchangeable with the
 | All-Classifier Equal-Weight Probability Ensemble (E02) | 85.55% | 84.03% | 241 | 598 |
 | **Selected Three-Classifier Weighted Probability Ensemble (E04)** | **87.43%** | **89.45%** | **335** | **395** |
 
-E01 deferred 21 entries for review, counted in the total denominator. E04 uses a 0.35 decision threshold; the individual classifiers and E02 use their original argmax/0.50 rules. A same-threshold comparison is needed to isolate the effect of ensembling.
-
 ![Accuracy and smoke recall comparison](docs/figures/unified-results.svg)
 
-**Interpretation:** E04 is the selected visual candidate. Compared with M15, it missed 484 fewer smoke entries, while producing 184 additional false alarms. Combining the four closely related classifiers by majority voting did not improve overall accuracy.
+**Main finding:** E04 offers a better balance of the two error types in the exploratory evaluation. Relative to M01, it reduces false alarms from 1,771 to 335 (81.08%) but increases missed smoke from 229 to 395. Relative to M15, it recovers a net 484 smoke detections at the cost of 184 additional false alarms. E04 is the selected candidate, not the best model on every metric. Majority voting among four closely related classifiers did not improve overall accuracy.
 
-> **Evaluation limitations:** The 5,808 pooled test entries include 1,664 exact image hashes shared between collections. Earlier training/test overlap has not been ruled out. Scores are not calibrated probabilities. The ensemble was selected using previously inspected data, so 87.43% is exploratory, not independent final validation.
+E01 deferred 21 entries for review, counted in the total denominator. E04 uses a 0.35 decision threshold; individual classifiers and E02 use their original argmax/0.50 rules. A same-threshold comparison is needed to isolate the effect of ensembling.
+
+> **Evaluation limitations:** The 5,808 pooled test entries include 1,664 exact image hashes shared between collections. Earlier training/test overlap has not been ruled out. Scores are not calibrated probabilities. The ensemble was selected using previously inspected data, so 87.43% is exploratory, not independent final validation. Operational cost savings have not been measured.
 
 [Full results and raw evidence](research/evidence/2026-12-11/README.md)
 
@@ -115,63 +109,72 @@ E01 deferred 21 entries for review, counted in the total denominator. E04 uses a
 ```mermaid
 flowchart LR
     I[RGB image] --> F[Shared adapted feature extractor]
-    I --> B[Boreal pretrained feature extractor]
-    F --> D[M15 Partition-D classifier]
-    F --> J[M06 Multi-source classifier]
-    B --> E[M02 Boreal equal-weight classifier]
-    D -->|Weight 5| W[Weighted smoke score]
-    J -->|Weight 3| W
-    E -->|Weight 1| W
+    I --> B[Boreal feature extractor]
+    F --> D[M15 classifier]
+    F --> J[M06 classifier]
+    B --> E[M02 classifier]
+    D -->|5| W[Weighted smoke score]
+    J -->|3| W
+    E -->|1| W
     W --> T{Score at least 0.35?}
     T -->|Yes| S[Smoke]
     T -->|No| N[No smoke]
+    style W fill:#dceee0,stroke:#36734c,color:#173d29
 ```
 
-The proposed deployment package preserves two distinct feature extractors and three classification heads. The weighted score is (5 × M15 + 3 × M06 + M02) / 9. It is not a calibrated probability of fire.
+The proposed deployment package preserves two distinct feature extractors and three classification heads:
 
-The public desktop code currently loads M07 (Local-Image Adapted Classifier). The locally packaged E04 checkpoint and updated GUI have not yet been published. The weather module is available as a separate read-only prototype.
+`Smoke score = (5 × M15 + 3 × M06 + M02) / 9`
+
+This is a weighted classification score, not a calibrated probability of fire. The public desktop code currently loads M07 (Local-Image Adapted Classifier). The locally packaged E04 checkpoint and updated GUI have not yet been published.
 
 ## 5. Ground–air project ecosystem
 
+The wider Forest Guard vision is persistent, autonomous environmental monitoring: routine observation, assessment and database updates should require minimal human intervention. Human involvement is intended for fire response, maintenance and unresolved uncertainty.
+
 ```mermaid
-flowchart LR
-    G[Ground sensor observations] --> GS[Ground-station software]
-    U[UAV images] --> V[Visual AI research]
-    W[Weather API] --> C[Environmental context]
+flowchart TD
+    U[UAV images] --> V[Visual smoke classifier]
+    G[Ground sensors] --> C[Independent environmental observations]
+    W[Weather context] --> C
     H[Historical fire data - planned] -.-> C
-    GS -.-> R[Autonomous environmental assessment]
-    V -.-> R
-    C -.-> R
-    R --> DB[Continuously updated environmental database]
-    DB --> L[Next monitoring cycle]
-    L -.-> GS
-    R -.-> X[Exception notification: fire, fault, unresolved uncertainty]
+    V --> D{Visual smoke decision}
+    D -->|Smoke| A[Visual alert]
+    D -->|No smoke| N[Continue monitoring]
+    C -.-> R[Proposed secondary verification]
+    N -.->|Contradictory evidence| R
+    R -.-> I[Acquire and reassess images]
+    I -.-> V
+    R -.-> X[Escalate unresolved uncertainty]
+    A -.-> DB[Planned autonomous monitoring database]
+    N -.-> DB
+    DB -.-> G
+    style R stroke-dasharray:5 5
+    style DB stroke-dasharray:5 5
 ```
 
-Solid connections describe component roles; dashed connections indicate planned integration. Routine information collection, assessment and database updates are designed to be automatic. Human involvement is an exception path for fire response, maintenance and unresolved uncertainty.
+Dashed connections indicate proposed integration. The secondary verification mechanism is intended to address potentially missed smoke without suppressing valid visual alerts. Its effectiveness has not yet been demonstrated.
 
-- **[Forest Monitor — Ground–Air](https://github.com/Qysser/Forest-Monitor-Ground-Air):** ground-station development and field-trial records.
-- **[UAV Forest Smoke Classification](https://github.com/Qysser/UAV-Forest-Smoke-Classification):** image classification, model research, and evaluation evidence.
-- **[Weather context prototype](app/context/README.md):** network data acquisition, with fusion and historical fire data still planned.
+- [Forest Monitor — Ground–Air](https://github.com/Qysser/Forest-Monitor-Ground-Air): ground-station development and fieldwork.
+- [UAV Forest Smoke Classification](https://github.com/Qysser/UAV-Forest-Smoke-Classification): visual AI research and evaluation.
+- [Weather context prototype](app/context/README.md): published data-acquisition prototype; fusion and historical fire data are planned.
 
 ## 6. Reproduction and status
 
 | Component | Status |
 |---|---|
-| Individual classifiers and unified historical evaluation | Experimental results recorded |
-| Ensemble experiments | Aggregate results recorded; original probability files pending publication |
-| Selected packaged ensemble and updated GUI | Local candidate; public files pending |
+| Individual classifiers and unified evaluation | Experimental results recorded |
+| Ensembles | Aggregate results recorded; original probability files pending publication |
+| Selected E04 package and updated GUI | Local candidate; public files pending |
 | Weather acquisition | Prototype published |
-| Multimodal fusion and independent field validation | Planned |
+| Secondary verification, multimodal fusion and independent field validation | Planned |
 | Persistent autonomous monitoring and automatic environmental database updates | Planned integration |
 
 [Training scripts](research/scripts/README.md) · [Application setup](app/README.md) · [Evidence catalogue](research/evidence/2026-12-11/README.md)
 
-
 ## Integrated Forest Guard desktop
 
-The shared application and its development roadmap are maintained in the [desktop integration branch](https://github.com/Qysser/Forest-Monitor-Ground-Air/tree/integration/forest-guard-desktop/desktop). This work integrates registered sensor observations, environmental context and the evaluated visual classification component while preserving this repository's independent research and engineering history.
-
+The shared application and development roadmap are maintained in the [desktop integration branch](https://github.com/Qysser/Forest-Monitor-Ground-Air/tree/integration/forest-guard-desktop/desktop). This work brings together sensor observations, environmental context and visual classification while preserving the independent research history.
 
 ## Closed environmental experiment — تجربة فاشلة
 
