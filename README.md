@@ -12,6 +12,27 @@ MobileNetV3-Small was selected for its lightweight architecture, pretrained visu
 
 **[Research objectives](#1-research-objectives) · [Project map](#2-project-map) · [Results](#3-results) · [Selected architecture](#4-selected-visual-architecture) · [Ground–air ecosystem](#5-groundair-project-ecosystem) · [Reproduction and status](#6-reproduction-and-status)**
 
+## Academic Edition — Windows quick start
+
+The standalone academic application uses the existing **D + Joint agreement policy** (threshold 0.50). It runs locally on the CPU and does not retrain the classifiers.
+
+1. Extract the separately supplied Academic Edition Windows ZIP.
+2. Double-click **`Start_ForestGuard.cmd`** (Windows Command Script).
+3. On the first run, the launcher creates its private `.venv` environment, finds or installs Python 3.12 x64 if necessary, downloads the required CPU libraries and runs the functional checks. Internet access is required for first-time setup.
+4. When the application opens, select a forest image and click **Analyse image**. After successful setup, subsequent launches reuse the installed environment.
+
+![Annotated Windows start guide: double-click Start_ForestGuard.cmd](docs/figures/academic-windows-start-guide.webp)
+
+The PowerShell script runs automatically; it does not need to be opened manually. The libraries installed at setup are PyTorch (CPU), Torchvision, NumPy, Pillow, SymPy, NetworkX, filelock, fsspec, Jinja2, MarkupSafe, mpmath, setuptools and typing_extensions. The `.venv` folder is created automatically and should not be edited manually.
+
+### Academic application interface
+
+![ForestGuard AI Academic Edition running on Windows](docs/figures/academic-windows-interface.webp)
+
+*Actual application screenshot supplied by the author after successful first-run setup on Windows, 26 December 2026.* The initial screen awaits an image; it is not evidence of a particular classification outcome. The author reported that the application worked. A clean Windows machine without Python, offline relaunch and redistribution rights still require separate verification.
+
+[Academic release status and remaining checks](research/ACADEMIC_RELEASE_STATUS.md)
+
 ## 1. Research objectives
 
 **Research question:** How can MobileNetV3-Small be improved to reduce false alarms while minimizing missed smoke detections in forest imagery?
@@ -165,7 +186,8 @@ Dashed connections indicate proposed integration. The secondary verification mec
 |---|---|
 | Individual classifiers and unified evaluation | Experimental results recorded |
 | Ensembles | Aggregate results recorded; original probability files pending publication |
-| Selected E04 package and updated GUI | Local candidate; public files pending |
+| Selected E04 research package | Local exploratory candidate; distinct from the Academic Edition |
+| Academic Edition (D + Joint) | Automatic setup and app launch confirmed on author's Windows PC; independent clean Windows test pending |
 | Weather acquisition | Prototype published |
 | Secondary verification, multimodal fusion and independent field validation | Planned |
 | Persistent autonomous monitoring and automatic environmental database updates | Planned integration |

@@ -18,10 +18,15 @@ The existing research phase is frozen for the course. No model was retrained. Th
 - [x] Academic report revised privately, with deployment/evidence caveats; not published.
 - [x] Scientific slide content reviewed against the 20-slide guideline; design remains with the author.
 - [x] Windows x64 automatic first-run setup package and optional portable build kit prepared privately using unchanged grouped checkpoint (SHA-256 `3df413f531dd104990dffb52888c096edab5661843d59d9a4c3b7e0424750490`).
+- [x] Author's Windows PC: automatic library installation completed (pip reported no broken requirements); author confirmed the app worked, and supplied the running interface and Explorer screenshots on 26 December 2026.
 - [ ] Test the primary one-click setup on clean Windows without Python: automatically obtain Python and CPU packages, run functional tests, then reopen offline. No manual dependency installation required. Portable build remains optional.
 - [ ] Create course Conda environment; run actual pip freeze and verify inference.
-- [ ] Capture actual academic app screenshots/record results for presentation.
+- [x] Capture the actual academic application's initial interface and create an annotated Windows start guide. A screenshot of an analysed image and associated test outputs remain to be recorded if needed for presentation.
 - [ ] Verify checkpoint/data/dependency redistribution rights before any stable public GitHub Release.
 - [ ] Submit the required course files and links via Campus Virtual.
 
 Weather, historical fire data fusion, Coral acceleration and autonomous mission integration remain future work, not course deliverables. No public binary release or private report is included in this commit.
+
+## Windows quick-start screenshots
+
+[Annotated start guide](../docs/figures/academic-windows-start-guide.webp) · [Actual application interface](../docs/figures/academic-windows-interface.webp). See the [README quick start](../README.md#academic-edition--windows-quick-start) for instructions.
