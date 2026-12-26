@@ -10,13 +10,15 @@ This research investigates how to reduce false smoke alarms while minimizing mis
 
 MobileNetV3-Small was selected for its lightweight architecture, pretrained visual features and suitability for local CPU inference. The project evaluates class weighting, multi-source fine-tuning, ensemble learning and decision threshold selection. It also proposes a secondary verification path for potentially missed smoke observations.
 
-**[Research objectives](#1-research-objectives) · [Project map](#2-project-map) · [Results](#3-results) · [Selected architecture](#4-selected-visual-architecture) · [Ground–air ecosystem](#5-groundair-project-ecosystem) · [Reproduction and status](#6-reproduction-and-status)**
+**[Download Academic Edition](https://github.com/Qysser/UAV-Forest-Smoke-Classification/releases/download/academic-v1.0.0/ForestGuard_AI_AutoSetup_Windows.zip) · [Research objectives](#1-research-objectives) · [Project map](#2-project-map) · [Results](#3-results) · [Selected architecture](#4-selected-visual-architecture) · [Ground–air ecosystem](#5-groundair-project-ecosystem) · [Reproduction and status](#6-reproduction-and-status)**
 
 ## Academic Edition — Windows quick start
 
 The standalone academic application uses the existing **D + Joint agreement policy** (threshold 0.50). It runs locally on the CPU and does not retrain the classifiers.
 
-1. Extract the separately supplied Academic Edition Windows ZIP.
+**[Download ForestGuard_AI_AutoSetup_Windows.zip](https://github.com/Qysser/UAV-Forest-Smoke-Classification/releases/download/academic-v1.0.0/ForestGuard_AI_AutoSetup_Windows.zip)** (Windows x64, 6.78 MiB) · [Release notes](https://github.com/Qysser/UAV-Forest-Smoke-Classification/releases/tag/academic-v1.0.0)
+
+1. Download the ZIP above and extract it to a writable folder.
 2. Double-click **`Start_ForestGuard.cmd`** (Windows Command Script).
 3. On the first run, the launcher creates its private `.venv` environment, finds or installs Python 3.12 x64 if necessary, downloads the required CPU libraries and runs the functional checks. Internet access is required for first-time setup.
 4. When the application opens, select a forest image and click **Analyse image**. After successful setup, subsequent launches reuse the installed environment.
@@ -29,7 +31,7 @@ The PowerShell script runs automatically; it does not need to be opened manually
 
 ![ForestGuard AI Academic Edition running on Windows](docs/figures/academic-windows-interface.webp)
 
-*Actual application screenshot supplied by the author after successful first-run setup on Windows, 26 December 2026.* The initial screen awaits an image; it is not evidence of a particular classification outcome. The author reported that the application worked. A clean Windows machine without Python, offline relaunch and redistribution rights still require separate verification.
+*Actual application screenshot supplied by the author after successful first-run setup on Windows, 26 December 2026.* The initial screen awaits an image; it is not evidence of a particular classification outcome. The author reported that the application worked. Clean-Windows installation without Python and offline relaunch have not been independently tested. The release includes the original checkpoint, not training images or the private report.
 
 [Academic release status and remaining checks](research/ACADEMIC_RELEASE_STATUS.md)
 
@@ -187,7 +189,7 @@ Dashed connections indicate proposed integration. The secondary verification mec
 | Individual classifiers and unified evaluation | Experimental results recorded |
 | Ensembles | Aggregate results recorded; original probability files pending publication |
 | Selected E04 research package | Local exploratory candidate; distinct from the Academic Edition |
-| Academic Edition (D + Joint) | Automatic setup and app launch confirmed on author's Windows PC; independent clean Windows test pending |
+| Academic Edition (D + Joint) | [Published Windows v1.0.0](https://github.com/Qysser/UAV-Forest-Smoke-Classification/releases/tag/academic-v1.0.0); automatic setup and app launch confirmed on author's Windows PC |
 | Weather acquisition | Prototype published |
 | Secondary verification, multimodal fusion and independent field validation | Planned |
 | Persistent autonomous monitoring and automatic environmental database updates | Planned integration |

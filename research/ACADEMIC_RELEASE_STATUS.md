@@ -22,10 +22,11 @@ The existing research phase is frozen for the course. No model was retrained. Th
 - [ ] Test the primary one-click setup on clean Windows without Python: automatically obtain Python and CPU packages, run functional tests, then reopen offline. No manual dependency installation required. Portable build remains optional.
 - [ ] Create course Conda environment; run actual pip freeze and verify inference.
 - [x] Capture the actual academic application's initial interface and create an annotated Windows start guide. A screenshot of an analysed image and associated test outputs remain to be recorded if needed for presentation.
-- [ ] Verify checkpoint/data/dependency redistribution rights before any stable public GitHub Release.
+- [x] Publish the exact author-tested academic Windows package at [academic-v1.0.0](https://github.com/Qysser/UAV-Forest-Smoke-Classification/releases/tag/academic-v1.0.0) on the author's request. Release asset digest verified as `f4c1db3d61c11709d642962bed574340b715ad720314f45b96bcb88231234a86`.
+- [ ] Complete formal third-party licensing review before broader redistribution beyond the academic demonstration; training images and dependency binaries are not packaged.
 - [ ] Submit the required course files and links via Campus Virtual.
 
-Weather, historical fire data fusion, Coral acceleration and autonomous mission integration remain future work, not course deliverables. No public binary release or private report is included in this commit.
+Weather, historical fire data fusion, Coral acceleration and autonomous mission integration remain future work, not course deliverables. The standalone academic ZIP is available as a public release asset; the private report remains unpublished.
 
 ## Windows quick-start screenshots
 
