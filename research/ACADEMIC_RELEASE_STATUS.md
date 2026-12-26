@@ -17,8 +17,8 @@ The existing research phase is frozen for the course. No model was retrained. Th
 ## Release checklist
 - [x] Academic report revised privately, with deployment/evidence caveats; not published.
 - [x] Scientific slide content reviewed against the 20-slide guideline; design remains with the author.
-- [x] Windows x64 build kit prepared privately using unchanged grouped checkpoint (SHA-256 `3df413f531dd104990dffb52888c096edab5661843d59d9a4c3b7e0424750490`).
-- [ ] Build and run the portable candidate on Windows; test offline on a clean Windows computer without installed Python.
+- [x] Windows x64 automatic first-run setup package and optional portable build kit prepared privately using unchanged grouped checkpoint (SHA-256 `3df413f531dd104990dffb52888c096edab5661843d59d9a4c3b7e0424750490`).
+- [ ] Test the primary one-click setup on clean Windows without Python: automatically obtain Python and CPU packages, run functional tests, then reopen offline. No manual dependency installation required. Portable build remains optional.
 - [ ] Create course Conda environment; run actual pip freeze and verify inference.
 - [ ] Capture actual academic app screenshots/record results for presentation.
 - [ ] Verify checkpoint/data/dependency redistribution rights before any stable public GitHub Release.
