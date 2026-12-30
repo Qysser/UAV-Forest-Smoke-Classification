@@ -31,3 +31,7 @@ Weather, historical fire data fusion, Coral acceleration and autonomous mission 
 ## Windows quick-start screenshots
 
 [Annotated start guide](../docs/figures/academic-windows-start-guide.webp) · [Actual application interface](../docs/figures/academic-windows-interface.webp). See the [README quick start](../README.md#academic-edition--windows-quick-start) for instructions.
+
+## 30 December 2026 update
+
+The aircraft integration work reached a [partial outdoor acquisition milestone](https://github.com/Qysser/Forest-Monitor-Ground-Air/blob/f995c7c488422178d347262ef912a8204ffa6ec7/evidence/field-trial-2026-12-30/README.md); this is separate from the course's locked visual model evaluation and does not establish independent field classification accuracy. No model changed. The author's academic focus now moves to the report and presentation. The successful Windows Academic Edition uses a private .venv with automated dependency installation; document the actual Python environment and dependency versions. The existing Conda checklist item remains conditional on explicit course requirements (no Conda run is claimed). The clean-install and standalone inference evidence gaps remain open, as do dataset overlap audit and independent smoke/no-smoke field testing. Future onboard inference and multimodal fusion are not current deliverables.

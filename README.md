@@ -12,6 +12,13 @@ MobileNetV3-Small was selected for its lightweight architecture, pretrained visu
 
 **[Download Academic Edition](https://github.com/Qysser/UAV-Forest-Smoke-Classification/releases/download/academic-v1.0.0/ForestGuard_AI_AutoSetup_Windows.zip) · [Research objectives](#1-research-objectives) · [Project map](#2-project-map) · [Results](#3-results) · [Selected architecture](#4-selected-visual-architecture) · [Ground–air ecosystem](#5-groundair-project-ecosystem) · [Reproduction and status](#6-reproduction-and-status)**
 
+
+## 30 December 2026 — academic freeze and physical integration milestone
+
+The visual study remains frozen for the course; no new model training or threshold selection was performed. The wider ForestGuard Desktop 1.5.11 engineering prototype now has [outdoor arrival-triggered camera/SD field evidence](https://github.com/Qysser/Forest-Monitor-Ground-Air/blob/f995c7c488422178d347262ef912a8204ffa6ec7/evidence/field-trial-2026-12-30/README.md): six completed images, one incomplete, with a recorded hold-ceiling stop and operator-reported battery exhaustion. Earlier ground runs demonstrated image import and local AI inference. Outdoor images are from an engineering trial, not a labelled independent forest-smoke dataset. The field evidence does **not** change any reported AI metrics or validate the classifier on wildfire scenes. 
+
+The next phase is the scientific report and presentation: distinguish individual models, exploratory E04 (87.43% pooled accuracy with overlapping hashes), and the deployed D + Joint agreement policy. Preserve the standalone Academic Edition and its actual Windows .venv setup; record package versions and reproducibility details. Future embedded inference and multimodal fusion remain research directions.
+
 ## Academic Edition — Windows quick start
 
 The standalone academic application uses the existing **D + Joint agreement policy** (threshold 0.50). It runs locally on the CPU and does not retrain the classifiers.
